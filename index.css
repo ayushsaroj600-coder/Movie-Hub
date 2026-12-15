@@ -1,0 +1,212 @@
+/* HTML: <div class="loader"></div> */
+.loader {
+  --w:10ch;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 30px;
+  letter-spacing: var(--w);
+  width:var(--w);
+  overflow: hidden;
+  white-space: nowrap;
+  text-shadow: 
+    calc(-1*var(--w)) 0, 
+    calc(-2*var(--w)) 0, 
+    calc(-3*var(--w)) 0, 
+    calc(-4*var(--w)) 0,
+    calc(-5*var(--w)) 0, 
+    calc(-6*var(--w)) 0, 
+    calc(-7*var(--w)) 0, 
+    calc(-8*var(--w)) 0, 
+    calc(-9*var(--w)) 0;
+  animation: l16 2s infinite;
+}
+.loader:before {
+  content:"Loading...";
+}
+@keyframes l16 {
+  20% {text-shadow: 
+    calc(-1*var(--w)) 0, 
+    calc(-2*var(--w)) 0 red, 
+    calc(-3*var(--w)) 0, 
+    calc(-4*var(--w)) 0 #ffa516,
+    calc(-5*var(--w)) 0 #63fff4, 
+    calc(-6*var(--w)) 0, 
+    calc(-7*var(--w)) 0, 
+    calc(-8*var(--w)) 0 green, 
+    calc(-9*var(--w)) 0;}
+  40% {text-shadow: 
+    calc(-1*var(--w)) 0, 
+    calc(-2*var(--w)) 0 red, 
+    calc(-3*var(--w)) 0 #e945e9, 
+    calc(-4*var(--w)) 0,
+    calc(-5*var(--w)) 0 green, 
+    calc(-6*var(--w)) 0 orange, 
+    calc(-7*var(--w)) 0, 
+    calc(-8*var(--w)) 0 green, 
+    calc(-9*var(--w)) 0;}
+  60% {text-shadow: 
+    calc(-1*var(--w)) 0 lightblue, 
+    calc(-2*var(--w)) 0, 
+    calc(-3*var(--w)) 0 #e945e9, 
+    calc(-4*var(--w)) 0,
+    calc(-5*var(--w)) 0 green, 
+    calc(-6*var(--w)) 0, 
+    calc(-7*var(--w)) 0 yellow, 
+    calc(-8*var(--w)) 0 #ffa516, 
+    calc(-9*var(--w)) 0 red;}
+  80% {text-shadow: 
+    calc(-1*var(--w)) 0 lightblue, 
+    calc(-2*var(--w)) 0 yellow, 
+    calc(-3*var(--w)) 0 #63fff4, 
+    calc(-4*var(--w)) 0 #ffa516,
+    calc(-5*var(--w)) 0 red, 
+    calc(-6*var(--w)) 0, 
+    calc(-7*var(--w)) 0 grey, 
+    calc(-8*var(--w)) 0 #63fff4, 
+    calc(-9*var(--w)) 0 ;}
+}
+
+
+
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101014;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #ffcc00;
+    margin: 25px 0 35px;
+    letter-spacing: 2px;
+}
+
+/* Search Form */
+#movieForm {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+/* Search Input */
+#movieInput {
+    flex: 1;
+    padding: 15px 18px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    outline: none;
+    background: #1d1d25;
+    color: white;
+    font-size: 16px;
+}
+
+#movieInput:focus {
+    border-color: #ffcc00;
+}
+
+#movieInput::placeholder {
+    color: #aaa;
+}
+
+/* Search Button */
+#movieForm button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #ffcc00;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#movieForm button:hover {
+    background: #e6b800;
+    transform: scale(1.05);
+}
+
+/* Movie Cards Container */
+#movieHub {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Individual Movie Card */
+#movieHub > div {
+    background: #1d1d25;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+#movieHub > div:hover {
+    transform: translateY(-8px);
+    border-color: #ffcc00;
+    box-shadow: 0 8px 25px rgba(255, 204, 0, 0.15);
+}
+
+/* Movie Poster */
+#movieHub img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Movie Details */
+#movieHub > div > div:last-child {
+    padding: 15px;
+}
+
+#movieHub p:first-child {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#movieHub p:last-child {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    #movieForm {
+        flex-direction: column;
+    }
+
+    #movieForm button {
+        width: 100%;
+    }
+
+    #movieHub {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    #movieHub img {
+        height: 220px;
+    }
+}
