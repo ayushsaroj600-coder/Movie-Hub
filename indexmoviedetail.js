@@ -26,57 +26,7 @@ else{
 
 }
 
-// function displayMovie(data){
- 
 
-//     movieDetail.innerHTML=` <div>
-//     <img src=${data.Poster} alt="">
-// </div>
-
-
-// <div>
-//     <h2>${data.Title}</h2>
-
-//     <section>
-//         <p>${data.Released}</p>
-//          <p>${data.Rated}</p>
-//           <p>${data.Runtime}</p>
-//            <p>${data.Genre}</p>
-//             <p>${data.imdbRating}/10</p>
-             
-//     </section>
-
-//     <div>
-
-//         <p>Plot Overview</p>
-//         <p>${data.Plot}</p>
-//     </div>
-
-
-//     <div>
-//         <section>
-//             <p>Director</p>
-//             <p>${data.Director}</p>
-//         </section>
-//         <section>
-//             <p>Writer</p>
-//             <p>${data.Writer}</p>
-//         </section>
-//     </div>
-
-//     <div>
-//          <p>Actors</p>
-//             <p>${data.Actors}</p>
-//     </div>
-// <button>
-//     <a href=https://www.imdb.com/title/${data.imdbID} target="_blank">View on IMDb</a>
-//        </button>
-//     </div> 
-//         `
-
-
-
-// }
 
 
 
@@ -144,4 +94,16 @@ function displayMovie(data) {
 
     </div>
     `;
+
+
+
 }
+
+
+const backButton = document.querySelector("#backButton");
+
+backButton.addEventListener("click", () => {
+    window.history.back();
+});
+
+
