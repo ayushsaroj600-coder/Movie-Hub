@@ -16,7 +16,8 @@ movieInput.addEventListener("input", () => {
 
   const query = movieInput.value.trim();
 
-  if (query.length < 1) {
+  if (query.length < 2) {
+    suggestions.innerHTML = "";
     suggestions.style.display = "none";
     return;
   }
@@ -43,6 +44,7 @@ async function getSuggestions(query) {
     if (data.Response === "True") {
 
       suggestions.style.display = "block";
+
 
       data.Search.slice(0, 5).forEach(movie => {
 
@@ -85,7 +87,7 @@ async function getSuggestions(query) {
 movieForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  let query = movieInput.value.trim()
+  const query = movieInput.value.trim()
   suggestions.style.display = "none";
 
   if (!query) {
