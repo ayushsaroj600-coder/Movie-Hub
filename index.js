@@ -189,3 +189,95 @@ async function searchMovies(movieName) {
 }
 
 
+
+const TMDB_API_KEY = "http://www.omdbapi.com/?apikey=b96812a8&t=avenger";
+
+const categoryButtons =
+    document.querySelectorAll(".category-btn");
+
+// Har category button par click event
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const genreId = button.dataset.genre;
+
+        // Active button change karna
+        categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Selected category ki movies load karna
+        getCategoryMovies(28);
+
+    });
+
+});
+
+
+// Category wise movies fetch karna
+async function getCategoryMovies(genreId) {
+
+    movieHub.innerHTML = "Loading movies...";
+
+    try {
+
+        const response = await fetch(
+            `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=${genreId}&sort_by=popularity.desc`
+        );
+
+        const data = await response.json();
+
+        displayCategoryMovies(data.results);
+
+    } catch (error) {
+
+        console.log(error);
+
+        movieHub.innerHTML =
+            "<p>Unable to load movies.</p>";
+
+    }
+
+}
+
+
+// Movies display karna
+function displayCategoryMovies(movies) {
+
+    movieHub.innerHTML = "";
+
+    movies.forEach(movie => {
+
+        const div = document.createElement("div");
+
+        div.classList.add("movie-card");
+
+        div.dataset.title = movie.title;
+
+        div.innerHTML = `
+
+            <img
+                src="https://image.tmdb.org/t/p/w500${movie.poster_path}"
+                alt="${movie.title}"
+            >
+
+            <h3>${movie.title}</h3>
+
+            <p>${movie.release_date || "N/A"}</p>
+
+            <p>⭐ ${movie.vote_average.toFixed(1)}</p>
+
+        `;
+
+        movieHub.appendChild(div);
+
+    });
+
+}
+
+
+
+
