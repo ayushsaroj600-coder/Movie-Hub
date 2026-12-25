@@ -190,7 +190,7 @@ async function searchMovies(movieName) {
 
 
 
-const TMDB_API_KEY = "http://www.omdbapi.com/?apikey=b96812a8&t=avenger";
+const TMDB_API_KEY = "";
 
 const categoryButtons =
     document.querySelectorAll(".category-btn");
