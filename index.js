@@ -279,5 +279,3 @@ function displayCategoryMovies(movies) {
 }
 
 
-
-
