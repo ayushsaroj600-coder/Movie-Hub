@@ -279,3 +279,154 @@ function displayCategoryMovies(movies) {
 }
 
 
+div.innerHTML = `
+    <img src="${movie.Poster}" alt="${movie.Title}">
+
+    <h3>${movie.Title}</h3>
+
+    <p>${movie.Year}</p>
+
+    <button class="watchlist-btn">
+        ❤️ Add to Watchlist
+    </button>
+`;
+
+
+// Step 1: localStorage se saved movies get karo
+let watchlist = JSON.parse(
+    localStorage.getItem("watchlist")
+) || [];
+
+// Step 2: Watchlist mein movie add/remove karo
+movieHub.addEventListener("click", async (e) => {
+
+    if (!e.target.classList.contains("watchlist-btn")) {
+        return;
+    }
+
+    const movieCard = e.target.closest(".movie-card");
+
+    const imdbID = movieCard.dataset.imdbID;
+
+    // Check karo movie already saved hai ya nahi
+    const alreadyAdded = watchlist.some(
+        movie => movie.imdbID === imdbID
+    );
+
+    if (alreadyAdded) {
+        alert("Movie already in your Watchlist!");
+        return;
+    }
+
+    // OMDb se complete movie information lao
+    try {
+        const response = await fetch(
+            `https://www.omdbapi.com/?i=${imdbID}&apikey=${API_KEY}`
+        );
+
+        const movie = await response.json();
+
+        if (movie.Response === "False") {
+            throw new Error(movie.Error);
+        }
+
+        // Movie ko array mein add karo
+        watchlist.push(movie);
+
+        // localStorage mein save karo
+        localStorage.setItem(
+            "watchlist",
+            JSON.stringify(watchlist)
+        );
+
+        e.target.textContent = "❤️ Added";
+
+        alert("Movie added to Watchlist!");
+
+    } catch (error) {
+        console.error("Watchlist Error:", error);
+        alert("Unable to add movie!");
+    }
+});
+
+// Step 3: Watchlist display karna
+function displayWatchlist() {
+
+    const watchlistMovies =
+        document.getElementById("watchlistMovies");
+
+    watchlistMovies.innerHTML = "";
+
+    if (watchlist.length === 0) {
+        watchlistMovies.innerHTML =
+            "<p>Your Watchlist is empty!</p>";
+        return;
+    }
+
+    watchlist.forEach(movie => {
+
+        const div = document.createElement("div");
+
+        div.classList.add("movie-card");
+
+        div.innerHTML = `
+            <img src="${movie.Poster}" alt="${movie.Title}">
+
+            <h3>${movie.Title}</h3>
+
+            <p>${movie.Year}</p>
+
+            <button
+                class="remove-btn"
+                data-id="${movie.imdbID}">
+                ❌ Remove
+            </button>
+        `;
+
+        watchlistMovies.appendChild(div);
+    });
+}
+
+// Step 4: Navbar Watchlist button
+document.getElementById("watchlistBtn")
+    .addEventListener("click", () => {
+
+        document.getElementById("movieHub").style.display = "none";
+
+        document.getElementById("watchlistSection")
+            .style.display = "block";
+
+        displayWatchlist();
+    });
+
+// Step 5: Movie remove karna
+document.getElementById("watchlistMovies")
+    .addEventListener("click", (e) => {
+
+        if (!e.target.classList.contains("remove-btn")) {
+            return;
+        }
+
+        const imdbID = e.target.dataset.id;
+
+        watchlist = watchlist.filter(
+            movie => movie.imdbID !== imdbID
+        );
+
+        localStorage.setItem(
+            "watchlist",
+            JSON.stringify(watchlist)
+        );
+
+        displayWatchlist();
+    });
+
+// Step 6: Back to Movies
+document.getElementById("backToMovies")
+    .addEventListener("click", () => {
+
+        document.getElementById("watchlistSection")
+            .style.display = "none";
+
+        document.getElementById("movieHub").style.display = "grid";
+    });
